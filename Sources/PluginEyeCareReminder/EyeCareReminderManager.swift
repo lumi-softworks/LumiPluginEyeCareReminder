@@ -366,7 +366,6 @@ extension EyeCareReminderManager {
     /// 其余预设档位与全部自定义档位收进最右侧的 overflow 下拉。
     static let pinnedIntervals: [IntervalOption] = [
         .minutes(20),
-        .minutes(30),
         .hours(1),
     ]
 
