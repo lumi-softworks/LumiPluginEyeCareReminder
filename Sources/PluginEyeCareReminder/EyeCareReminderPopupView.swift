@@ -32,17 +32,6 @@ public struct EyeCareReminderPopupView: View {
             .padding(.horizontal, 12)
             .padding(.top, 8)
             .padding(.bottom, 4)
-
-            // Status info
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Status", tableName: "EyeCareReminder", bundle: .module)
-                    .font(.system(size: 9))
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 12)
-                    .padding(.top, 4)
-
-                EyeCareReminderStatusInfo()
-            }
         }
         .padding(.bottom, 8)
         .background(
