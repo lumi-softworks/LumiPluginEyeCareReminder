@@ -101,7 +101,7 @@ public final class PluginEyeCareReminder: SuperPlugin {
             order: order,
             ownerPluginID: id
         ) {
-            EyeCareReminderPopupView()
+            EyeCareReminderPopupView(configuration: self.configuration)
         })
     }
 

@@ -4,12 +4,17 @@ import SwiftUI
 public struct EyeCareReminderPopupView: View {
     @State private var manager = EyeCareReminderManager.shared
 
-    public init() {}
+    let configuration: EyeCareReminderConfiguration
+
+    public init(configuration: EyeCareReminderConfiguration) {
+        self.configuration = configuration
+    }
 
     public var body: some View {
         VStack(spacing: 0) {
-            // Header with plugin name
-            HStack {
+            // Header、间隔选择器与开始按钮同一行：左侧插件名，右侧常用 chip、
+            // overflow 下拉与开始按钮；不再单列「间隔」小标题。
+            HStack(spacing: 4) {
                 Image(systemName: "eye.fill")
                     .font(.system(size: 11))
                     .foregroundColor(.green)
@@ -19,7 +24,9 @@ public struct EyeCareReminderPopupView: View {
                     .foregroundColor(.primary)
 
                 Spacer()
-                
+
+                EyeCareIntervalPicker(configuration: configuration)
+
                 EyeCareReminderControls()
             }
             .padding(.horizontal, 12)
@@ -36,22 +43,6 @@ public struct EyeCareReminderPopupView: View {
 
                 EyeCareReminderStatusInfo()
             }
-
-            Divider()
-                .padding(.horizontal, 12)
-                .padding(.vertical, 4)
-
-            // Interval picker
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Interval", tableName: "EyeCareReminder", bundle: .module)
-                    .font(.system(size: 9))
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 12)
-                    .padding(.top, 4)
-
-                EyeCareIntervalPicker()
-            }
-
         }
         .padding(.bottom, 8)
         .background(
@@ -78,4 +69,3 @@ public struct EyeCareReminderPopupView: View {
         .clipped()
     }
 }
-
