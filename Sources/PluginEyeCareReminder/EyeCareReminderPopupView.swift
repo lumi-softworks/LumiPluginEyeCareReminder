@@ -18,6 +18,8 @@ public struct EyeCareReminderPopupView: View {
                 Image(systemName: "eye.fill")
                     .font(.system(size: 11))
                     .foregroundColor(.green)
+                    // 固定图标槽位：三个提醒行的图标宽度不同，否则标题起点错位。
+                    .frame(width: 16, alignment: .center)
 
                 Text("Eye Care", tableName: "EyeCareReminder", bundle: .module)
                     .font(.system(size: 11, weight: .semibold))
